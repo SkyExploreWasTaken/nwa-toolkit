@@ -50,7 +50,7 @@ const slotEnd = (slot) => (slot === 'A' ? SLOT_B : FLASH_END);
 // Throws fw.nothing when the firmware has no element for the slot, fw.notWritable when one of its sectors isn't in
 // memory the layout says can be erased and written (a part inside the running slot's protected header block, say).
 export function elementsForSlot(elements, dfu, targetSlot) {
-  const chosen = elements.filter((e) => slotOf(e.address) === targetSlot);
+  const chosen = elements.filter((e) => e.address >= 0x90000000 && e.address < FLASH_END && slotOf(e.address) === targetSlot);
   if (!chosen.length) throw new InstallerError('fw.nothing', {}, 'Nothing in that firmware is for slot ' + targetSlot);
   for (const e of chosen) {
     const end = e.address + e.data.length;
